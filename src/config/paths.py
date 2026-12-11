@@ -18,3 +18,12 @@ RAW_DATA_FILE = (
     / "housing.csv"
 )
 
+CLEAN_DATA_DIR = (
+    PROJECT_ROOT
+    / "data"
+    / "processed"
+)
+CLEAN_DATA_FILE = (
+    CLEAN_DATA_DIR
+    / "housing_analysis.csv"
+)
