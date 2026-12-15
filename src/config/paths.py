@@ -25,5 +25,5 @@ CLEAN_DATA_DIR = (
 )
 CLEAN_DATA_FILE = (
     CLEAN_DATA_DIR
-    / "housing_analysis.csv"
+    / "housing_analysis_without_cap.csv"
 )
