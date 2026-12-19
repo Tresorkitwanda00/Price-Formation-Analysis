@@ -1,42 +1,35 @@
-# 🏠 Price-Formation-Analysis
-> Régression linéaire sur l'immobilier californien (1990) : préparation des données brutes, *feature engineering* et interprétation des coefficients pour comparer le poids du revenu (`median_income`) et de la taille des logements (`AveRooms`).
+## Price Formation Analysis
 
-##  Pourquoi ce projet
-Dépasser l'intuition selon laquelle « plus c'est grand, plus c'est cher ». Mon objectif est de quantifier précisément l'impact de chaque caractéristique sur le prix afin de poser des bases solides en régression linéaire avant d'explorer des modèles plus complexes.
+Analyse des facteurs économiques, résidentiels et géographiques associés à la valeur médiane des logements en Californie (1990), avec une approche progressive de la Data Analysis au Machine Learning.
 
-##  Problématique
-> *« Le revenu médian des habitants d'un quartier pèse-t-il plus lourd que la taille des logements dans la fixation du prix ? »*
+### Objectif
 
-## Jeu de données et choix techniques
-J'utilise le dataset **California Housing Prices** (version brute issue de Kaggle).
+Étudier le rôle du revenu médian, des caractéristiques résidentielles et de la localisation dans la formation de la valeur des logements, puis construire des modèles prédictifs.
 
-- **Pourquoi cette source ?** Contrairement à la version pré-nettoyée de Scikit-learn, le fichier brut de Kaggle contient des valeurs manquantes et nécessite de calculer manuellement le nombre moyen de pièces (`AveRooms`). Cela me permet de mettre en pratique le *feature engineering* et le nettoyage sur données réelles.
-- **Variables clés :**
-  - `median_income` : revenu médian des ménages du district.
-  - `housing_median_age` : âge médian des logements.
-  - `AveRooms` : nombre moyen de pièces par ménage (calculé via `total_rooms / households`).
+### Source des données
 
-##  Ce que j'ai déjà trouvé (Exploration préliminaire)
-En ouvrant les données brutes, deux constats guident mon approche :
+- Dataset : [California Housing Prices – Kaggle](https://www.kaggle.com/datasets/camnugent/california-housing-prices)
+- Données issues du recensement américain de 1990.
 
-1. **Le plafonnement de la cible :** La variable `median_house_value` est bloquée à **500 001 $**. Je devrai traiter ces valeurs pour éviter de biaiser la régression.
-2. **La corrélation revenu/prix :** Une première visualisation rapide montre que les quartiers à haut revenu ont des prix systématiquement plus élevés, suggérant que le facteur socio-économique est déterminant.
+### Structure du projet
 
-##  Mes livrables concrets
-Pour démontrer ma maîtrise technique et analytique, ce dépôt contient :
+- `data/` : données brutes et préparées.
+- `notebooks/` : notebooks organisés par phase d'analyse.
+- `src/config/` : fichiers de configuration.
+- `requirements.txt` : dépendances Python.
 
-1. **Le Notebook de Diagnostic (`notebooks/`) :** Un code Python commenté montrant comment j'ai traité les valeurs manquantes (`total_bedrooms`), calculé les nouvelles variables (`AveRooms`) et isolé les valeurs plafonnées.
-2. **Le Graphique Comparatif (`reports/`) :** Une visualisation superposant deux droites de régression (*Revenu vs Prix* et *Pièces vs Prix*) pour identifier visuellement quel facteur a l'impact le plus fort.
-3. **La Note de Synthèse (`reports/`) :** Une conclusion chiffrée indiquant le poids exact de chaque variable, accompagnée d'une analyse honnête des limites du modèle linéaire.
+### Installation
 
-## ⚙️ Installation et exécution
+```bash
+git clone https://github.com/Tresorkitwanda00/Price-Formation-Analysis.git
+cd Price-Formation-Analysis
+pip install -r requirements.txt
+```
 
-1. **Cloner le dépôt :**
-   ```bash
+### Technologies
 
+Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn et Jupyter Notebook.
 
+### Avancement
 
-2.pip install -r requirements.txt
-
-   git clone https://github.com/Tresorkitwanda00/Price-Formation-Analysis.git
-   cd Price-Formation-Analysis
+Audit et nettoyage des données, analyse exploratoire, création de variables, régression linéaire, comparaison des modèles et diagnostic des erreurs.
